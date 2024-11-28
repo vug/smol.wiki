@@ -48,14 +48,70 @@ With this Debug mode should run fine, but Release mode should fail to build with
 * Build again. Executable size didn't change, but probably that's because we don't have any code. (Later should make a comparison)
 * (When we introduce the executable compressor we should bring the release mode optimization back to speed and observe the difference between speed and size optimizations among compressed and uncompressed release modes)
 
+## Console and Window
+
+Get a console handle and write to that console with it
+
+```
+const HANDLE kStdOut = GetStdHandle(STD_OUTPUT_HANDLE);
+const char message[] = "Hello, World!\n";
+WriteConsoleA(kStdOut, message, sizeof(message) - 1, nullptr, nullptr);
+```
+
+Create a window, hide cursor, show it, and keep it open until ESC is pressed
+
+```
+const HWND hWindow = CreateWindowA("STATIC", "Smol", WS_OVERLAPPED, CW_USEDEFAULT, CW_USEDEFAULT, kWidth, kHeight, nullptr, nullptr, nullptr, nullptr);
+ShowCursor(0);  // Hides mouse cursor over the window
+ShowWindow(hWindow, SW_SHOW);
+UpdateWindow(hWindow);
+while (!GetAsyncKeyState(VK_ESCAPE)) {}
+```
+
+For this we've included Windows.h. We've just used
+
+```
+#define WIN32_LEAN_AND_MEAN
+#define WIN32_EXTRA_LEAN
+```
+
+it should improve compilation time very slightly. Windows.h also comes with a set of inhibition flags to prevent inclusion of certain stuff
+
+```
+/*  If defined, the following flags inhibit definition
+ *     of the indicated items.
+ *
+ *  NOGDICAPMASKS     - CC_*, LC_*, PC_*, CP_*, TC_*, RC_
+ *  NOVIRTUALKEYCODES - VK_*
+ *  NOWINMESSAGES     - WM_*, EM_*, LB_*, CB_*
+ *  NOWINSTYLES       - WS_*, CS_*, ES_*, LBS_*, SBS_*, CBS_*
+ *  NOSYSMETRICS      - SM_*
+ *  NOMENUS           - MF_*
+...
+```
+
+But we don't need to use them, because this only affect the compilation time, the linker does not bring the code related to unused functions to the final executable anyway.
+
+We also demonstrated branching based on Debug vs Release via
+
+```
+const char* message = "Hi!";
+#ifdef _DEBUG
+  std::println(message);
+#elif NDEBUG
+    WriteConsoleA(kStdOut, message, sizeof(message) - 1, nullptr, nullptr);
+#endif
+```
+
+## Warnings as Errors
+
+* Increase warning level: Project properties > C/C++ > General > Warning Level: from "Level3 (/W3)"  to "Level4 (/W4)"
+* Treat Warnings as Errors: from "No (/WX-)" to "Yes (/WX)"
+
+This might become annoying, so we might turn the error thing off first for Release mode, then maybe for all
+
 ## Next
 
-* Print something to console
-* include Windows.h
-Don't need to do NOx API stuff because it only affects the  compilation time, but not the final executable size. Linker cuts out unused functions. -> Minimize API Usage
-
-.
-* Warnings
 * reduce size in regular release mode
   * Disable Incremental Linking
   * Enable Link-Time Code Generation (LTCG)
