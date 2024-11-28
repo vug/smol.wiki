@@ -28,7 +28,9 @@ Let's keep CRT in Debug mode, so that we can use it for development, comparisons
   * Same for Release: from "Multi-threaded DLL (/MD)" to "Multi-threaded (/MT)"
 * To disable CRT for Release: Project Properties > Linker > Input > "Ignore All Default Libraries" > "Yes (/NODEFAULTLIB)"
 
-At this point, the hello world with println should work in Debug mode but fail to build in Release mode with two errors
+At this point, the hello world with println should only work in Debug since we don't have CRT. Observed that Debug mode has `_DEBUG` preprocessor macro defined, and Release mode has `NDEBUG`. Since these are VS default, I don't want to change them. Just wrap `#include <print>` and `println` call between `#ifdef _DEBUG` and `#endif`.
+
+With this Debug mode should run fine, but Release mode should fail to build with two errors
 
 * 1>main.obj : error LNK2001: unresolved external symbol @__security_check_cookie@4
 * 1>LINK : error LNK2001: unresolved external symbol _mainCRTStartup
@@ -36,3 +38,12 @@ At this point, the hello world with println should work in Debug mode but fail t
 * Fix first error by disabling stack protection in Release mode: Project Properties > C/C++ > Code Generation > Security Check > from "Enable Security Check (/GS)" to "Disable Security Check (/GS-)"
   * this replaces the error with a warning: "1>cl : command line  warning D9025: overriding '/sdl' with '/GS-'"
   * Turning off SDL (Security Development Lifecycle) fixed this warning for me. Project Properties > C/C++ > General > SDL > from "Yes (/sdl)"  to "No (/sdl-)"
+
+* To handle the second error, let's apply a simple fix first (we might improve later) by explicitly setting the entry point name to "main" for Release mode
+  * Project Properties > Linker > Advanced > Entry Point > "main"
+* Now the project runs fine. Just to see that Release mode does something, temporarily change the return value of the main to 1.
+  * Build and run release mode: "C:\Users\veliu\repos\smol\build\smol-Win32-Release\smol.exe (process 50088) exited with code 1 (0x1)."
+* At this point, the executable is 2,560 bytes.
+* Let's optimize for size instead of speed: Project Properties > C/C++ > Optimization > Optimization > from "Maximum Optimization (Favor Speed) (/O2)" to "Maximum Optimization (Favor Size) (/O1)"
+* Build again. Executable size didn't change, but probably that's because we don't have any code. (Later should make a comparison)
+* (When we introduce the executable compressor we should bring the release mode optimization back to speed and observe the difference between speed and size optimizations among compressed and uncompressed release modes)
