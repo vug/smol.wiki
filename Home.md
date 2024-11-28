@@ -51,7 +51,18 @@ With this Debug mode should run fine, but Release mode should fail to build with
 ## Next
 
 * Print something to console
+* include Windows.h
+Don't need to do NOx API stuff because it only affects the  compilation time, but not the final executable size. Linker cuts out unused functions. -> Minimize API Usage
+
+.
 * Warnings
+* reduce size in regular release mode
+  * Disable Incremental Linking
+  * Enable Link-Time Code Generation (LTCG)
+  * Use /OPT:REF and /OPT:ICF (Remove unreferenced functions and identical COMDAT folding)
+  * Use the /NODEFAULTLIB flag and manually add essential libraries like kernel32.lib <- we did this already
+  * Disable Debug Information
+  * -> then compare binary size again
 * script to download crinkler and rename executable to linker.exe (?) (See smally or raster-gi)
 * add a ReleaseCompressed mode that uses crinkler as linker
 * link math library `libm` to see how much the size increases
