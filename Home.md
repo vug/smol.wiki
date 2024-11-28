@@ -103,6 +103,8 @@ const char* message = "Hi!";
 #endif
 ```
 
+At this point executable size is 3,584 bytes. And it is pretty much that whether I just to print to console, or just open a window, or do both. That's interesting...
+
 ## Warnings as Errors
 
 * Increase warning level: Project properties > C/C++ > General > Warning Level: from "Level3 (/W3)"  to "Level4 (/W4)"
