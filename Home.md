@@ -47,3 +47,11 @@ With this Debug mode should run fine, but Release mode should fail to build with
 * Let's optimize for size instead of speed: Project Properties > C/C++ > Optimization > Optimization > from "Maximum Optimization (Favor Speed) (/O2)" to "Maximum Optimization (Favor Size) (/O1)"
 * Build again. Executable size didn't change, but probably that's because we don't have any code. (Later should make a comparison)
 * (When we introduce the executable compressor we should bring the release mode optimization back to speed and observe the difference between speed and size optimizations among compressed and uncompressed release modes)
+
+## Next
+
+* Print something to console
+* Warnings
+* script to download crinkler and rename executable to linker.exe (?) (See smally or raster-gi)
+* add a ReleaseCompressed mode that uses crinkler as linker
+* link math library `libm` to see how much the size increases
