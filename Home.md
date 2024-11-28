@@ -16,4 +16,6 @@
 * include print and std::println("Hello, World!"). It'll complain about namespace std not having a member println
 * right click on "smol" project > All Configurations, All Platforms > C++ language standard > `/std::c++latest`
 * build and run for each config, observe executable locations
-* x64 debug and config ends up under solution_dir\x64\{debug,Release} whereas x86 end up under solution_dir\{debug,release}
+* x64 debug and config ends up under solution_dir\x64\{debug,Release} whereas Win32/x86 end up under solution_dir\{debug,release}
+  * Because Configuration Properties > General Properties > Output Directory for x64 is `$(SolutionDir)$(Platform)\$(Configuration)\` and for Intermediate Directory it is `$(Platform)\$(Configuration)\`, whereas the same in Wind32/x86 are `$(SolutionDir)$(Configuration)\` and `$(Configuration)\` respectively
+  * Copy the ones from x64 to Win32
