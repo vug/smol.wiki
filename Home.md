@@ -19,3 +19,20 @@
 * x64 debug and config ends up under solution_dir\x64\{debug,Release} whereas Win32/x86 end up under solution_dir\{debug,release}
   * Because Configuration Properties > General Properties > Output Directory for x64 is `$(SolutionDir)$(Platform)\$(Configuration)\` and for Intermediate Directory it is `$(Platform)\$(Configuration)\`, whereas the same in Wind32/x86 are `$(SolutionDir)$(Configuration)\` and `$(Configuration)\` respectively
   * Replace all with `$(SolutionDir)build\$(ProjectName)-$(Platform)-$(Configuration)\` and `$(SolutionDir)build\$(ProjectName)-$(Platform)-$(Configuration)\intermediate` This totally reduces the amount of folder clutter!
+
+## Turn off CRT for Release mode
+
+Let's keep CRT in Debug mode, so that we can use it for development, comparisons etc.
+
+* project properties > for Debug config > Code Generation > Runtime Library -> from "Multi-threaded Debug DLL (/MDd)" to "Multi-threaded Debug (/MTd)". This is not that important, but we'll make release mode /MT so keep debug in solidarity
+  * Same for Release: from "Multi-threaded DLL (/MD)" to "Multi-threaded (/MT)"
+* To disable CRT for Release: Project Properties > Linker > Input > "Ignore All Default Libraries" > "Yes (/NODEFAULTLIB)"
+
+At this point, the hello world with println should work in Debug mode but fail to build in Release mode with two errors
+
+* 1>main.obj : error LNK2001: unresolved external symbol @__security_check_cookie@4
+* 1>LINK : error LNK2001: unresolved external symbol _mainCRTStartup
+
+* Fix first error by disabling stack protection in Release mode: Project Properties > C/C++ > Code Generation > Security Check > from "Enable Security Check (/GS)" to "Disable Security Check (/GS-)"
+  * this replaces the error with a warning: "1>cl : command line  warning D9025: overriding '/sdl' with '/GS-'"
+  * Turning off SDL (Security Development Lifecycle) fixed this warning for me. Project Properties > C/C++ > General > SDL > from "Yes (/sdl)"  to "No (/sdl-)"
