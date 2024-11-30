@@ -198,6 +198,11 @@ Let's fix them.
   * Import Library > from "" to " " (looks like there is a default setting when it's empty. " " overrides that)
   * Image Safe Exception Handlers > from "Yes (/SAFESEH)" to ""
 
+* Other options
+  * /UNSAFEIMPORT "saves around 20 bytes." We don't do any DLL imports
+  * /COMPMODE:VERYSLOW (tweak between SLOW and VERYSLOW)
+* Looks like Win64 version does not work, also not needed because by default that'll create bigger executable sizes. so removed that one
+
 ## Next
 
 * link math library `libm` to see how much the size increases
