@@ -157,24 +157,26 @@ Got following error while building
 
 * Crinkler does not recognize so many of the original Linker's options
 
-* 1>Ignoring unknown argument '/ERRORREPORT:PROMPT'
-* 1>Ignoring unknown argument '/INCREMENTAL:NO'
-* 1>Ignoring unknown argument '/NOLOGO'
-* 1>Ignoring unknown argument '/MANIFEST'
-* 1>Ignoring unknown argument '/MANIFESTUAC:level='asInvoker' uiAccess='false''
-* 1>Ignoring unknown argument '/manifest:embed'
-* 1>Ignoring unknown argument '/DEBUG'
-* 1>Ignoring unknown argument '/PDB:C:\Users\veliu\repos\smol\build\smol-Win32-ReleaseCompressed\smol.pdb'
-* 1>Ignoring unknown argument '/OPT:REF'
-* 1>Ignoring unknown argument '/OPT:ICF'
-* 1>Ignoring unknown argument '/LTCG:incremental'
-* 1>Ignoring unknown argument '/LTCGOUT:C:\Users\veliu\repos\smol\build\smol-Win32-ReleaseCompressed\intermediate\smol.iobj'
-* 1>Ignoring unknown argument '/TLBID:1'
-* 1>Ignoring unknown argument '/DYNAMICBASE'
-* 1>Ignoring unknown argument '/NXCOMPAT'
-* 1>Ignoring unknown argument '/IMPLIB:C:\Users\veliu\repos\smol\build\smol-Win32-ReleaseCompressed\smol.lib'
-* 1>Ignoring unknown argument '/MACHINE:X86'
-* 1>Ignoring unknown argument '/SAFESEH'
+```
+1>Ignoring unknown argument '/ERRORREPORT:PROMPT'
+1>Ignoring unknown argument '/INCREMENTAL:NO'
+1>Ignoring unknown argument '/NOLOGO'
+1>Ignoring unknown argument '/MANIFEST'
+1>Ignoring unknown argument '/MANIFESTUAC:level='asInvoker' uiAccess='false''
+1>Ignoring unknown argument '/manifest:embed'
+1>Ignoring unknown argument '/DEBUG'
+1>Ignoring unknown argument '/PDB:C:\Users\veliu\repos\smol\build\smol-Win32-ReleaseCompressed\smol.pdb'
+1>Ignoring unknown argument '/OPT:REF'
+1>Ignoring unknown argument '/OPT:ICF'
+1>Ignoring unknown argument '/LTCG:incremental'
+1>Ignoring unknown argument '/LTCGOUT:C:\Users\veliu\repos\smol\build\smol-Win32-ReleaseCompressed\intermediate\smol.iobj'
+1>Ignoring unknown argument '/TLBID:1'
+1>Ignoring unknown argument '/DYNAMICBASE'
+1>Ignoring unknown argument '/NXCOMPAT'
+1>Ignoring unknown argument '/IMPLIB:C:\Users\veliu\repos\smol\build\smol-Win32-ReleaseCompressed\smol.lib'
+1>Ignoring unknown argument '/MACHINE:X86'
+1>Ignoring unknown argument '/SAFESEH'
+```
 
 Let's fix them.
 
