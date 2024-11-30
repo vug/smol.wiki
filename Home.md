@@ -112,15 +112,33 @@ At this point executable size is 3,584 bytes. And it is pretty much that whether
 
 This might become annoying, so we might turn the error thing off first for Release mode, then maybe for all
 
+## Further Visual Studio Linker Tricks
+
+to reduce size in regular release mode
+
+* Disable Incremental Linking: Project Properties > Linker > General > Enable Incremental Linking > From "" to "No (/INCREMENTAL:NO)" (No size change)
+* Enable Link-Time Code Generation (LTCG): Project Properties > C/C++ > Optimization > Whole Program Optimization > this was already "Yes (/GL)" for Release mode
+* Project Properties > Linker > Optimization > References > was already "Yes (/OPT:REF)" (eliminates functions and data that are never referenced), Enable COMDAT Folding > was already "Yes (/OPT:ICF)"
+* Project Properties > C/C++ > General > Debug Information Format > from "Program Database (/Zi)" to "None"
+* Disable Debug Information in Release mode: Project Properties > C/C++ > General > from (forgot) to "None"
+  * this causes following warnings
+> 1>Previous IPDB and IOBJ mismatch, fall back to full compilation.
+
+> 1>All 1 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+  * to fix them turn on multi processor compilation (don't know why) from "" to "Yes (/MP)"
+* We've already set "/NODEFAULTLIB" However, Project Properties > Linker > Inputs has Additional Dependencies set to "$(CoreLibraryDependencies);%(AdditionalDependencies)"
+  * CoreLibraryDependencies corresponds to: "kernel32.lib" "user32.lib" "gdi32.lib" "winspool.lib" "comdlg32.lib" "advapi32.lib" "shell32.lib" "ole32.lib" "oleaut32.lib" "uuid.lib" "odbc32.lib" "odbccp32.lib"
+  * Let's clear it and only add the ones that are used/needed
+  * got "error LNK2001: unresolved external symbol" for __imp__ShowCursor, __imp__UpdateWindow, __imp__GetStdHandle, __imp__WriteConsoleA, __imp__CreateWindowExA, __imp__GetAsyncKeyState, __imp__ShowWindow, __imp__ExitProcess 
+  * [ShowCursor function \(winuser\.h\) \- Win32 apps \| Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-showcursor) is in User32.lib add that
+  * Now only __imp__GetStdHandle, __imp__WriteConsoleA and __imp__ExitProcess left
+  * [GetStdHandle function \- Windows Console \| Microsoft Learn](https://learn.microsoft.com/en-us/windows/console/getstdhandle) is in Kernel32.lib
+  * Now it builds fine, but the executable is still 3,584 bytes. I guess that means, as long as we don't use functions from those libraries, they won't be included in the final executable anyway. 
+* feels like this is the end of my knowledge, and Google + ChatGPT search/study reach for creating a small executable only using VS settings. 3,584 bytes. Next try Crinkler to reduce binary size.
+
+
 ## Next
 
-* reduce size in regular release mode
-  * Disable Incremental Linking
-  * Enable Link-Time Code Generation (LTCG)
-  * Use /OPT:REF and /OPT:ICF (Remove unreferenced functions and identical COMDAT folding)
-  * Use the /NODEFAULTLIB flag and manually add essential libraries like kernel32.lib <- we did this already
-  * Disable Debug Information
-  * -> then compare binary size again
 * script to download crinkler and rename executable to linker.exe (?) (See smally or raster-gi)
 * add a ReleaseCompressed mode that uses crinkler as linker
 * link math library `libm` to see how much the size increases
