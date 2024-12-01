@@ -203,6 +203,28 @@ Let's fix them.
   * /COMPMODE:VERYSLOW (tweak between SLOW and VERYSLOW)
 * Looks like Win64 version does not work, also not needed because by default that'll create bigger executable sizes. so removed that one
 
+## OpenGL - GLAD
+
+* Previously I tried to write my own OpenGL loader using for only the OpenGL functions I've used. This time I'll start with GLAD first
+* I can also go with OpenGL v1.1 that comes with Windows and not do any loading. That way, I also won't need to write any shaders.
+* But I'll only go that path if I ever need to do it. i.e. if I realize I need to reduce amount of code to fit things into 4K bytes executable, then I can consider that path. For now, I want to write modern OpenGL.
+* Visit https://gen.glad.sh/
+  * Choose gl Version 4.6, Core. 
+  * Check Loader (since we don't use SDL or GLFW for window creation)
+  * created: https://gen.glad.sh/#generator=c&api=gl%3D4.6&profile=gl%3Dcore%2Cgles1%3Dcommon&options=LOADER 
+* Copied glad files into project folder
+  * added include folder for the header
+  * added c file to the project
+  * added opengl.lib and gdi.lib (?)
+  * glad uses few CRT functions (strcmp, strstr, malloc, free etc). Either found simple implementations for them using ChatGPT, or assumed fixed returns from functions that use them, commented out things etc. 
+  * using WGL created a context, and loaded OpenGL v4.6 via `gladLoaderLoadGL`
+  * so that ReleaseCompressed mode works fine. 
+* Unfortunately, the resulting executable was 5 KB, already passed the 4K limit, without adding any demo logic
+
+## OpenGL - custom logic to load only the used functions
+
+...
+
 ## Next
 
 * link math library `libm` to see how much the size increases
