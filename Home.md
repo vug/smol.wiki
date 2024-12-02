@@ -227,4 +227,5 @@ Let's fix them.
 
 ## Next
 
+* instead of `GetAnyGLFuncAddress`, we know which OpenGL functions are from versions 1.0 and 1.1. Load them directly from opengl32.dll. And load the rest from wglGetProcAddress. See [smol/smol/glad/src/gl\.c at 1076e8262c9be2dc66b27fb7a8cb114752cb95c0 · vug/smol](https://github.com/vug/smol/blob/1076e8262c9be2dc66b27fb7a8cb114752cb95c0/smol/glad/src/gl.c#L737-L804)
 * link math library `libm` to see how much the size increases
